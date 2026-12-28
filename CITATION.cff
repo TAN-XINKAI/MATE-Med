@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this research software if you use it."
+title: "MATE-Med"
+authors:
+  - family-names: Tan
+    given-names: Xin Kai
+version: 1.0.0
+repository-code: "https://github.com/TAN-XINKAI/MATE-Med"

@@ -1,0 +1,42 @@
+{
+  "base_model": "Janus-Pro-1B",
+  "seeds": [
+    63,
+    107,
+    211,
+    337,
+    461
+  ],
+  "qa_warmup_steps": 250,
+  "phase_lengths": [
+    144,
+    432,
+    1152,
+    288
+  ],
+  "patient_count": [
+    12,
+    12,
+    48,
+    48
+  ],
+  "learning_rates": [
+    0.0002,
+    0.0002,
+    5e-05,
+    5e-05
+  ],
+  "optimizer": "AdamW, restart each phase",
+  "rank": 48,
+  "trainable": 565248,
+  "layers": [
+    "last.o_proj",
+    "last.down_proj"
+  ],
+  "qa_batch": 36,
+  "image_pairs": 6,
+  "scale": 3.686196804046631,
+  "threshold": 0.25,
+  "cap": 3,
+  "weight": 0.15
+}
