@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="498" viewBox="0 0 1200 498" role="img">
+<title>Equal margin losses can send different gradients</title><desc>Illustrative scores are mean log probabilities over complete names. Arrows show the direction of gradient descent.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="498" rx="0" fill="#ffffff"/>
+<text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">Equal margin losses can send different gradients</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Illustrative scores are mean log probabilities over complete names. Arrows show the direction of gradient descent.</text>
+<path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="32" y="140" font-size="20" font-weight="700" fill="#50697e" text-anchor="start">Candidate</text>
+<text x="32" y="184" font-size="21" font-weight="700" fill="#00796d" text-anchor="start">Gold</text>
+<text x="32" y="219" font-size="21" font-weight="700" fill="#b74d18" text-anchor="start">Best rival</text>
+<text x="32" y="259" font-size="20" font-weight="700" fill="#102d46" text-anchor="start">Margin × 3.686</text>
+<text x="245" y="140" font-size="21" font-weight="700" fill="#50697e" text-anchor="middle">A</text>
+<text x="245" y="184" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">−0.220</text>
+<text x="245" y="219" font-size="21" font-weight="700" fill="#b74d18" text-anchor="middle">−0.600</text>
+<text x="245" y="259" font-size="21" font-weight="700" fill="#102d46" text-anchor="middle">+1.40</text>
+<text x="367" y="140" font-size="21" font-weight="700" fill="#50697e" text-anchor="middle">B</text>
+<text x="367" y="184" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">−0.480</text>
+<text x="367" y="219" font-size="21" font-weight="700" fill="#b74d18" text-anchor="middle">−0.426</text>
+<text x="367" y="259" font-size="21" font-weight="700" fill="#102d46" text-anchor="middle">−0.20</text>
+<path d="M32 232 L423 232" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="32" y="315" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Gate open</text>
+<text x="32" y="348" font-size="21" font-weight="400" fill="#00796d" text-anchor="start">1.40 &gt; 0.25</text>
+<text x="32" y="389" font-size="20" font-weight="400" fill="#102d46" text-anchor="start">Shortfall = 1.40 − (−0.20) = 1.60</text>
+<text x="32" y="428" font-size="20" font-weight="400" fill="#102d46" text-anchor="start">Smooth L1 = 1.60 − 0.50 = 1.10</text>
+<text x="32" y="467" font-size="21" font-weight="700" fill="#00796d" text-anchor="start">Pair loss = (0 + 1.10) / 2 = 0.55</text>
+<path d="M463 121 L463 465" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="500" y="142" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">Symmetric KL</text>
+<text x="500" y="220" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Both distributions move toward agreement.</text>
+<text x="500" y="185" font-size="20" font-weight="700" fill="#b74d18" text-anchor="start">B   distribution</text>
+<text x="1155" y="185" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">distribution   A</text>
+<path d="M655 177 L801.0 177.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(809 177) rotate(0.0)" fill="#00796d"/>
+<path d="M991 177 L851.0 177.0" stroke="#2c5d9d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(843 177) rotate(180.0)" fill="#2c5d9d"/>
+<path d="M500 241 L1168 241" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="500" y="264" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">Bidirectional margin</text>
+<text x="500" y="342" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Loss 0.55     ∂L/∂A = +0.50     ∂L/∂B = −0.50</text>
+<text x="500" y="307" font-size="20" font-weight="700" fill="#b74d18" text-anchor="start">B   −0.20</text>
+<text x="1155" y="307" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">+1.40   A</text>
+<path d="M655 299 L801.0 299.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(809 299) rotate(0.0)" fill="#00796d"/>
+<path d="M991 299 L851.0 299.0" stroke="#2c5d9d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(843 299) rotate(180.0)" fill="#2c5d9d"/>
+<path d="M500 363 L1168 363" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="500" y="386" font-size="22" font-weight="700" fill="#00796d" text-anchor="start">Asymmetric margin</text>
+<text x="500" y="464" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Loss 0.55     ∂L/∂A = 0             ∂L/∂B = −0.50</text>
+<text x="500" y="429" font-size="20" font-weight="700" fill="#b74d18" text-anchor="start">B   −0.20</text>
+<text x="1155" y="429" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">+1.40   A</text>
+<path d="M655 421 L884.0 421.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(892 421) rotate(0.0)" fill="#00796d"/>
+<path d="M908 406 L908 436" stroke="#2c5d9d" stroke-width="5" fill="none"/>
+<text x="922" y="429" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="start">stop-grad</text>
+</g></svg>

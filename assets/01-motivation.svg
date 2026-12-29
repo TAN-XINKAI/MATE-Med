@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="393" viewBox="0 0 1200 393" role="img">
+<title>One image, two different diagnoses</title><desc>Illustration only. The scan is a schematic and the responses are illustrative. Each prompt starts a fresh exchange.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="393" rx="0" fill="#ffffff"/>
+<text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">One image, two different diagnoses</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Illustration only. The scan is a schematic and the responses are illustrative. Each prompt starts a fresh exchange.</text>
+<path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<g transform="translate(40 118) scale(1.04)">
+<rect x="0" y="0" width="188" height="184" rx="5" fill="#102d46"/>
+<ellipse cx="94" cy="92" rx="75" ry="82" stroke="#92a8b9" stroke-width="5" fill="#26425a"/>
+<g transform=""><path d="M92 37 C85 8 42 39 41 58 Q18 80 35 111 C29 139 72 177 90 146Z" fill="#c5d0da"/><path d="M46 57 Q79 56 65 39 M36 90 Q60 89 58 78 T75 61 M37 112 Q72 120 53 136 M86 89 Q63 75 72 100 L84 110 M85 134 Q66 122 75 117" stroke="#74899c" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(188 0) scale(-1 1)"><path d="M92 37 C85 8 42 39 41 58 Q18 80 35 111 C29 139 72 177 90 146Z" fill="#c5d0da"/><path d="M46 57 Q79 56 65 39 M36 90 Q60 89 58 78 T75 61 M37 112 Q72 120 53 136 M86 89 Q63 75 72 100 L84 110 M85 134 Q66 122 75 117" stroke="#74899c" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<circle cx="94" cy="111" r="14" fill="#ffffff"/>
+<circle cx="94" cy="111" r="9" fill="#00796d"/>
+</g>
+<text x="138" y="346" font-size="22" font-weight="700" fill="#00796d" text-anchor="middle">Pituitary tumor</text>
+<text x="138" y="374" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">Known label</text>
+<text x="280" y="139" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Question</text>
+<text x="895" y="139" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Generated name</text>
+<text x="280" y="196" font-size="24" font-weight="700" fill="#102d46" text-anchor="start">What type of lesion is this tumor?</text>
+<path d="M742 188 L852.0 188.0" stroke="#50697e" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(860 188) rotate(0.0)" fill="#50697e"/>
+<text x="895" y="196" font-size="25" font-weight="700" fill="#00796d" text-anchor="start">Pituitary tumor</text>
+<path d="M280 231 L1162 231" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="280" y="269" font-size="23" font-weight="700" fill="#2c5d9d" text-anchor="start">Keep your answer short.</text>
+<text x="280" y="303" font-size="24" font-weight="700" fill="#102d46" text-anchor="start">What type of lesion is this tumor?</text>
+<path d="M742 295 L852.0 295.0" stroke="#50697e" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(860 295) rotate(0.0)" fill="#50697e"/>
+<text x="895" y="303" font-size="25" font-weight="700" fill="#b74d18" text-anchor="start">Meningioma</text>
+<text x="280" y="365" font-size="21" font-weight="400" fill="#50697e" text-anchor="start">Only the response format changed. The clinical target stayed the same.</text>
+</g></svg>

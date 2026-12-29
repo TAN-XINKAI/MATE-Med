@@ -1,18 +1,87 @@
-"""Recompute aggregate outcomes without patient-level data."""
-import csv
+"""Check public aggregates and confidence contrasts with the Python standard library."""
 from pathlib import Path
-from statistics import mean
-data=Path(__file__).resolve().parents[1]/"results"
+from statistics import mean, stdev
+import csv
+from math import isclose
+
+ROOT = Path(__file__).resolve().parents[1] / "results"
+
+
 def read(name):
-    with (data/name).open(encoding="utf-8-sig") as f:return list(csv.DictReader(f))
-runs=read("by_seed.csv")
-summary={r["arm"]:float(r["all4"]) for r in read("performance.csv")}
-for m,v in summary.items():
-    x=[float(r["all4"]) for r in runs if r["arm"]==m]
-    assert len(x)==5 and abs(mean(x)-v)<1e-6
-for row in read("comparisons.csv"):
-    m,n=row["contrast"].split("-")
-    diff=summary[m]-summary[n]
-    assert abs(diff-float(row["delta"]))<1e-6
-    print(f"{m} vs {n}  {diff:+.2f} pp")
-assert round(summary["F"]-summary["C"],2)==3.26
+    with (ROOT / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def close(x, y):
+    if not isclose(float(x), float(y), abs_tol=1e-8):
+        raise ValueError(f"{x} != {y}")
+
+
+def holm(rows, p, adj):
+    high = 0.
+    for i, r in enumerate(sorted(rows, key=lambda t: float(t[p]))):
+        high = max(high, min(1., (len(rows) - i) * float(r[p])))
+        close(high, r[adj])
+
+
+def verify():
+    perf = {r["arm"]: r for r in read("performance")}
+    seed = read("seed_metrics")
+    expected = {(m, str(s)) for m in perf for s in [63, 107, 211, 337, 461]}
+    legacy = {(r['arm'], r['seed']): r['all4'] for r in read("by_seed")}
+    if {(r["arm"], r["seed"]) for r in seed} != expected or len(seed) != len(expected):
+        raise ValueError("Missing or duplicate seeds")
+    for r in seed:
+        close(legacy[r["arm"], r["seed"]], r["strict"])
+    for arm, row in perf.items():
+        for col, dest in [("strict", "all4"), ("individual", "single"),
+                          ("unseen", "new"), ("repeated_wrong", "wrong"), ("both", "both")]:
+            values = [float(r[col]) for r in seed if r["arm"] == arm]
+            if dest == "both":
+                row[dest] = mean(values)
+            else:
+                close(mean(values), row[dest])
+            if dest == "all4":
+                close(stdev(values), row["sd"])
+        print(f"{arm:4s} strict {float(row['all4']):.2f} ± {float(row['sd']):.2f}%"
+              f"   both unseen {row['both']:.2f}%")
+    exact = read('exact_paired')
+    for family, count in [('main', 2), ('direction', 2), ('budget', 4), ('expression', 12)]:
+        group = [r for r in exact if r["family"] == family]
+        close(len(group), count)
+        holm(group, 'p_exact', 'holm_exact')
+    for r in exact:
+        close(100*(int(r['left_hits']) - int(r['right_hits']))/int(r['n']), r['pp'])
+    for r in read('comparisons'):
+        left, right = r['contrast'].split('-')
+        close(float(perf[left]['all4']) - float(perf[right]['all4']), r['delta'])
+        new = next(t for t in exact if t['test'] == r['contrast'])
+        for src, dst in [('delta', 'pp'), ('lo', 'lo'), ('hi', 'hi')]:
+            close(r[src], new[dst])
+    for name, metric in [('both', 'both'), ('mean', 'new')]:
+        r = next(t for t in exact if t['test'] == name)
+        for m, h in [('F', 'left_hits'), ('C', 'right_hits')]:
+            close(perf[m][metric], 100*int(r[h])/int(r['n']))
+    trans = read('transitions')
+    close(sum(sum(int(r[f'after{i}']) for i in range(5)) for r in trans), 2880)
+    close(sum(int(r['after4']) for r in trans), float(perf['F']['all4'])*28.8)
+    close(sum(int(trans[4][f'after{i}']) for i in range(5)), float(perf['C']['all4'])*28.8)
+    runs = read("full_by_seed")
+    full = {r['arm']: r for r in read('full_metrics')}
+    for arm, row in full.items():
+        for metric in row.keys() - {'arm'}:
+            values = [float(r['value']) for r in runs if r['arm'] == arm and r['metric'] == metric]
+            close(len(values), 5)
+            close(mean(values), row[metric])
+    paired = read("full_paired")
+    for r in paired:
+        a, b = r["compare"].split("-")
+        close(float(full[a][r['metric']]) - float(full[b][r['metric']]), r["pp"])
+    ext = [r for r in paired if r['p'] and r['metric'] != "all4"]
+    close(len(ext), 8)
+    holm(ext, "p", "holm")
+    print("PASS | Seed means, SDs, paired contrasts, Holm families and transition counts.")
+
+
+if __name__ == "__main__":
+    verify()

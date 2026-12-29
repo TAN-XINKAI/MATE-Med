@@ -1,0 +1,28 @@
+{
+  "base_model": "Janus-Pro-1B",
+  "qa_warmup_steps": 250,
+  "patient_budgets": [
+    6,
+    12,
+    24,
+    48
+  ],
+  "slices_per_patient": 4,
+  "mixed_updates": 288,
+  "learning_rate": 0.00005,
+  "trainable": 565248,
+  "rank": 48,
+  "qa_batch": 36,
+  "image_pairs": 6,
+  "scale": 4,
+  "weight": 0.15,
+  "threshold": 0.25,
+  "cap": 3,
+  "seeds": [
+    63,
+    107,
+    211,
+    337,
+    461
+  ]
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="508" viewBox="0 0 1200 508" role="img">
+<title>How paired expressions supervise one model</title><desc>Training uses the verified name to choose a reference. The model generates a free answer at inference.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="508" rx="0" fill="#ffffff"/>
+<text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">How paired expressions supervise one model</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Training uses the verified name to choose a reference. The model generates a free answer at inference.</text>
+<path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="32" y="139" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">1   Expression pair</text>
+<text x="366" y="139" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">2   Shared VLM</text>
+<text x="604" y="139" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">3   Candidate scoring</text>
+<text x="921" y="139" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">4   Margin transfer</text>
+<g transform="translate(32 185) scale(0.46)">
+<rect x="0" y="0" width="188" height="184" rx="5" fill="#102d46"/>
+<ellipse cx="94" cy="92" rx="75" ry="82" stroke="#92a8b9" stroke-width="5" fill="#26425a"/>
+<g transform=""><path d="M92 37 C85 8 42 39 41 58 Q18 80 35 111 C29 139 72 177 90 146Z" fill="#c5d0da"/><path d="M46 57 Q79 56 65 39 M36 90 Q60 89 58 78 T75 61 M37 112 Q72 120 53 136 M86 89 Q63 75 72 100 L84 110 M85 134 Q66 122 75 117" stroke="#74899c" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(188 0) scale(-1 1)"><path d="M92 37 C85 8 42 39 41 58 Q18 80 35 111 C29 139 72 177 90 146Z" fill="#c5d0da"/><path d="M46 57 Q79 56 65 39 M36 90 Q60 89 58 78 T75 61 M37 112 Q72 120 53 136 M86 89 Q63 75 72 100 L84 110 M85 134 Q66 122 75 117" stroke="#74899c" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<circle cx="94" cy="111" r="14" fill="#ffffff"/>
+<circle cx="94" cy="111" r="9" fill="#00796d"/>
+</g>
+<text x="138" y="192" font-size="19" font-weight="700" fill="#2c5d9d" text-anchor="start">A   Original</text>
+<text x="138" y="221" font-size="19" font-weight="400" fill="#102d46" text-anchor="start">Name the tumor.</text>
+<text x="138" y="270" font-size="19" font-weight="700" fill="#00796d" text-anchor="start">B   Paraphrase</text>
+<text x="138" y="299" font-size="19" font-weight="400" fill="#102d46" text-anchor="start">Give a brief name.</text>
+<path d="M308 209 L356.5539880524772 228.07478102061606" stroke="#2c5d9d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(364 231) rotate(21.44773632710535)" fill="#2c5d9d"/>
+<path d="M308 277 L356.5539880524772 257.92521897938394" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(364 255) rotate(-21.44773632710535)" fill="#00796d"/>
+<rect x="368" y="182" width="177" height="125" rx="6" fill="#eef4fb"/>
+<text x="456" y="224" font-size="21" font-weight="700" fill="#2c5d9d" text-anchor="middle">Janus-Pro-1B</text>
+<text x="456" y="259" font-size="20" font-weight="400" fill="#102d46" text-anchor="middle">Shared LoRA</text>
+<text x="456" y="287" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">rank 48</text>
+<path d="M546 210 L585.0 210.0" stroke="#2c5d9d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(593 210) rotate(0.0)" fill="#2c5d9d"/>
+<text x="606" y="215" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="start">A</text>
+<rect x="642" y="192" width="145" height="13" rx="0" fill="#00796d"/>
+<rect x="642" y="213" width="71" height="13" rx="0" fill="#b74d18"/>
+<path d="M822 209 L875.0 209.0" stroke="#50697e" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(883 209) rotate(0.0)" fill="#50697e"/>
+<path d="M546 286 L585.0 286.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(593 286) rotate(0.0)" fill="#00796d"/>
+<text x="606" y="291" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">B</text>
+<rect x="642" y="268" width="85" height="13" rx="0" fill="#00796d"/>
+<rect x="642" y="289" width="97" height="13" rx="0" fill="#b74d18"/>
+<path d="M822 285 L875.0 285.0" stroke="#50697e" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(883 285) rotate(0.0)" fill="#50697e"/>
+<text x="909" y="214" font-size="24" font-weight="700" fill="#00796d" text-anchor="start">+1.40</text>
+<text x="910" y="291" font-size="24" font-weight="700" fill="#b74d18" text-anchor="start">−0.20</text>
+<path d="M1007 202 L1007.0 273.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(1007 281) rotate(90.0)" fill="#00796d"/>
+<text x="1031" y="230" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">Detach A</text>
+<text x="1031" y="260" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">Guide B</text>
+<circle cx="622" cy="332" r="6" fill="#00796d"/>
+<text x="637" y="339" font-size="18" font-weight="400" fill="#50697e" text-anchor="start">Gold</text>
+<circle cx="701" cy="332" r="6" fill="#b74d18"/>
+<text x="716" y="339" font-size="18" font-weight="400" fill="#50697e" text-anchor="start">Best rival</text>
+<text x="907" y="339" font-size="18" font-weight="400" fill="#50697e" text-anchor="start">Illustrative margins</text>
+<rect x="32" y="361" width="1136" height="60" rx="4" fill="#eff8f6"/>
+<text x="47" y="399" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Supervised loss on both answers</text>
+<text x="428" y="399" font-size="24" font-weight="700" fill="#00796d" text-anchor="start">+</text>
+<text x="483" y="399" font-size="21" font-weight="700" fill="#00796d" text-anchor="start">Asymmetric shortfall loss</text>
+<path d="M791 391 L876.0 391.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(884 391) rotate(0.0)" fill="#00796d"/>
+<text x="912" y="399" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">LoRA optimization</text>
+<text x="32" y="471" font-size="22" font-weight="700" fill="#102d46" text-anchor="start">Inference</text>
+<text x="218" y="471" font-size="22" font-weight="400" fill="#102d46" text-anchor="start">One image + one question</text>
+<path d="M538 463 L584.0 463.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(592 463) rotate(0.0)" fill="#00796d"/>
+<text x="613" y="471" font-size="22" font-weight="400" fill="#102d46" text-anchor="start">Updated VLM</text>
+<path d="M790 463 L843.0 463.0" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(851 463) rotate(0.0)" fill="#00796d"/>
+<text x="874" y="471" font-size="22" font-weight="700" fill="#00796d" text-anchor="start">Free text, no candidates</text>
+</g></svg>

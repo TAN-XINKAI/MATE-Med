@@ -1,15 +1,23 @@
-name: Check objective and aggregates
-on: [push, pull_request]
+name: Reproducibility
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python scripts/verify.py
-      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python scripts/figures.py --check
+      - run: python scripts/check_docs.py
+      - run: python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-examples.txt
       - run: python -m unittest discover -s tests
+      - run: python -m matemed.demo
+      - run: python -m examples.hf_causal
+        env:
+          HF_HUB_OFFLINE: "1"

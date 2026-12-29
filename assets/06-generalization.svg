@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="532" viewBox="0 0 1200 532" role="img">
+<title>Where the gains transfer</title><desc>Left: paired comparisons with a short training budget. Right: external QA after the full schedule. Read the panels separately.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="532" rx="0" fill="#ffffff"/>
+<text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">Where the gains transfer</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Left: paired comparisons with a short training budget. Right: external QA after the full schedule. Read the panels separately.</text>
+<path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="32" y="140" font-size="23" font-weight="700" fill="#102d46" text-anchor="start">A    Limited labels</text>
+<text x="32" y="174" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">288 updates · strict accuracy (%)</text>
+<text x="641" y="140" font-size="23" font-weight="700" fill="#102d46" text-anchor="start">B    General medical QA</text>
+<text x="641" y="174" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">2,016 updates · change from paired SFT (pp)</text>
+<path d="M602 116 L602 500" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<circle cx="193" cy="207" r="7" fill="#2c5d9d"/>
+<text x="208" y="214" font-size="18" font-weight="700" fill="#2c5d9d" text-anchor="start">Paired SFT</text>
+<circle cx="370" cy="207" r="7" fill="#00796d"/>
+<text x="385" y="214" font-size="18" font-weight="700" fill="#00796d" text-anchor="start">MATE-Med</text>
+<text x="162" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">8</text>
+<path d="M162 234 L162 404" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="258" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">10</text>
+<path d="M258 234 L258 404" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="354" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">12</text>
+<path d="M354 234 L354 404" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="450" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">14</text>
+<path d="M450 234 L450 404" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="546" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">16</text>
+<path d="M546 234 L546 404" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="32" y="258" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">6 patients</text>
+<path d="M314.66666666666663 251 L409.66666666666663 251" stroke="#50697e" stroke-width="3" fill="none"/>
+<circle cx="314.66666666666663" cy="251" r="7" fill="#2c5d9d"/>
+<circle cx="409.66666666666663" cy="251" r="7" fill="#00796d"/>
+<text x="299.66666666666663" y="257" font-size="18" font-weight="700" fill="#2c5d9d" text-anchor="end">11.18</text>
+<text x="424.66666666666663" y="257" font-size="18" font-weight="700" fill="#00796d" text-anchor="start">13.16</text>
+<text x="32" y="305" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">12 patients</text>
+<path d="M318.0 298 L383.0 298" stroke="#50697e" stroke-width="3" fill="none"/>
+<circle cx="318.0" cy="298" r="7" fill="#2c5d9d"/>
+<circle cx="383.0" cy="298" r="7" fill="#00796d"/>
+<text x="303.0" y="304" font-size="18" font-weight="700" fill="#2c5d9d" text-anchor="end">11.25</text>
+<text x="398.0" y="304" font-size="18" font-weight="700" fill="#00796d" text-anchor="start">12.60</text>
+<text x="32" y="352" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">24 patients</text>
+<path d="M279.6666666666667 345 L346.33333333333337 345" stroke="#50697e" stroke-width="3" fill="none"/>
+<circle cx="279.6666666666667" cy="345" r="7" fill="#2c5d9d"/>
+<circle cx="346.33333333333337" cy="345" r="7" fill="#00796d"/>
+<text x="264.6666666666667" y="351" font-size="18" font-weight="700" fill="#2c5d9d" text-anchor="end">10.45</text>
+<text x="361.33333333333337" y="351" font-size="18" font-weight="700" fill="#00796d" text-anchor="start">11.84</text>
+<text x="32" y="399" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">48 patients</text>
+<path d="M314.66666666666663 392 L421.33333333333337 392" stroke="#50697e" stroke-width="3" fill="none"/>
+<circle cx="314.66666666666663" cy="392" r="7" fill="#2c5d9d"/>
+<circle cx="421.33333333333337" cy="392" r="7" fill="#00796d"/>
+<text x="299.66666666666663" y="398" font-size="18" font-weight="700" fill="#2c5d9d" text-anchor="end">11.18</text>
+<text x="436.33333333333337" y="398" font-size="18" font-weight="700" fill="#00796d" text-anchor="start">13.40</text>
+<path d="M828.5 224 L828.5 406" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="828.5" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">-1.5</text>
+<path d="M888 224 L888 406" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="888" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">-1</text>
+<path d="M947.5 224 L947.5 406" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="947.5" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">-0.5</text>
+<path d="M1007 224 L1007 406" stroke="#50697e" stroke-width="2" fill="none"/>
+<text x="1007" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">0</text>
+<path d="M1066.5 224 L1066.5 406" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="1066.5" y="426" font-size="16" font-weight="400" fill="#50697e" text-anchor="middle">0.5</text>
+<text x="641" y="258" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">SLAKE Open</text>
+<path d="M917.18150603405 251 L1017.3919154700855 251" stroke="#b74d18" stroke-width="4" fill="none"/>
+<circle cx="966.9570198105082" cy="251" r="7" fill="#b74d18"/>
+<text x="1167" y="258" font-size="19" font-weight="700" fill="#b74d18" text-anchor="end">-0.34</text>
+<text x="641" y="305" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">SLAKE Closed</text>
+<path d="M846.4216867469879 298 L990.918918918919 298" stroke="#b74d18" stroke-width="4" fill="none"/>
+<circle cx="921.1826923076923" cy="298" r="7" fill="#b74d18"/>
+<text x="1167" y="305" font-size="19" font-weight="700" fill="#b74d18" text-anchor="end">-0.72</text>
+<text x="641" y="352" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">RAD Open</text>
+<path d="M976.4855902777778 345 L1072.8297872340427 345" stroke="#00796d" stroke-width="4" fill="none"/>
+<circle cx="1022.9553072625698" cy="345" r="7" fill="#00796d"/>
+<text x="1167" y="352" font-size="19" font-weight="700" fill="#00796d" text-anchor="end">+0.13</text>
+<text x="641" y="399" font-size="19" font-weight="700" fill="#102d46" text-anchor="start">RAD Closed</text>
+<path d="M939.2764227642276 392 L1088.7939921791676 392" stroke="#00796d" stroke-width="4" fill="none"/>
+<circle cx="1015.75" cy="392" r="7" fill="#00796d"/>
+<text x="1167" y="399" font-size="19" font-weight="700" fill="#00796d" text-anchor="end">+0.07</text>
+<text x="32" y="476" font-size="19" font-weight="400" fill="#50697e" text-anchor="start">At fixed steps, more patients meant fewer repeats</text>
+<text x="32" y="504" font-size="19" font-weight="400" fill="#50697e" text-anchor="start">per slice. Absolute accuracy did not rise steadily.</text>
+<text x="641" y="476" font-size="19" font-weight="400" fill="#50697e" text-anchor="start">Lines show individual 95% intervals. No change</text>
+<text x="641" y="504" font-size="19" font-weight="400" fill="#50697e" text-anchor="start">passed the eight-test Holm correction.</text>
+</g></svg>

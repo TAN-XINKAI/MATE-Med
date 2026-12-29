@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="424" viewBox="0 0 1200 424" role="img">
+<title>Changing the instruction without changing the diagnosis</title><desc>Cheng development accuracy (%) after 2,016 mixed updates. Each of five runs contributes 576 four-answer groups.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="424" rx="0" fill="#ffffff"/>
+<text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">Changing the instruction without changing the diagnosis</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Cheng development accuracy (%) after 2,016 mixed updates. Each of five runs contributes 576 four-answer groups.</text>
+<path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<circle cx="760" cy="129" r="7" fill="#2c5d9d"/>
+<text x="776" y="136" font-size="19" font-weight="700" fill="#2c5d9d" text-anchor="start">Paired SFT</text>
+<circle cx="955" cy="129" r="7" fill="#00796d"/>
+<text x="971" y="136" font-size="19" font-weight="700" fill="#00796d" text-anchor="start">MATE-Med</text>
+<path d="M290.0 156 L290.0 365" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="290.0" y="394" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">0</text>
+<path d="M462.0 156 L462.0 365" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="462.0" y="394" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">20</text>
+<path d="M634.0 156 L634.0 365" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="634.0" y="394" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">40</text>
+<path d="M806.0 156 L806.0 365" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="806.0" y="394" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">60</text>
+<path d="M978.0 156 L978.0 365" stroke="#d8e3ec" stroke-width="2" fill="none"/>
+<text x="978.0" y="394" font-size="18" font-weight="400" fill="#50697e" text-anchor="middle">80</text>
+<text x="1093" y="169" font-size="19" font-weight="700" fill="#50697e" text-anchor="middle">Change (pp)</text>
+<text x="32" y="193" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Individual</text>
+<path d="M821.9756944444443 186 L835.4878472222222 186" stroke="#50697e" stroke-width="4" fill="none"/>
+<circle cx="821.9756944444443" cy="186" r="6" fill="#2c5d9d"/>
+<circle cx="835.4878472222222" cy="186" r="6" fill="#00796d"/>
+<text x="805.9756944444443" y="193" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">61.86</text>
+<text x="851.4878472222222" y="193" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">63.43</text>
+<text x="1093" y="199" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">+1.57</text>
+<text x="32" y="248" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Strict (all four)</text>
+<path d="M591.8958333333333 241 L619.9652777777778 241" stroke="#50697e" stroke-width="4" fill="none"/>
+<circle cx="591.8958333333333" cy="241" r="6" fill="#2c5d9d"/>
+<circle cx="619.9652777777778" cy="241" r="6" fill="#00796d"/>
+<text x="575.8958333333333" y="248" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">35.10</text>
+<text x="635.9652777777778" y="248" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">38.37</text>
+<text x="1093" y="254" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">+3.26</text>
+<text x="32" y="303" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Unseen, individual</text>
+<path d="M823.3194444444445 296 L835.5625 296" stroke="#50697e" stroke-width="4" fill="none"/>
+<circle cx="823.3194444444445" cy="296" r="6" fill="#2c5d9d"/>
+<circle cx="835.5625" cy="296" r="6" fill="#00796d"/>
+<text x="807.3194444444445" y="303" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">62.01</text>
+<text x="851.5625" y="303" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">63.44</text>
+<text x="1093" y="309" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">+1.42</text>
+<text x="32" y="358" font-size="21" font-weight="700" fill="#102d46" text-anchor="start">Both unseen</text>
+<path d="M692.5277777777778 351 L719.7013888888889 351" stroke="#50697e" stroke-width="4" fill="none"/>
+<circle cx="692.5277777777778" cy="351" r="6" fill="#2c5d9d"/>
+<circle cx="719.7013888888889" cy="351" r="6" fill="#00796d"/>
+<text x="676.5277777777778" y="358" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="end">46.81</text>
+<text x="735.7013888888889" y="358" font-size="20" font-weight="700" fill="#00796d" text-anchor="start">49.97</text>
+<text x="1093" y="364" font-size="21" font-weight="700" fill="#00796d" text-anchor="middle">+3.16</text>
+</g></svg>
