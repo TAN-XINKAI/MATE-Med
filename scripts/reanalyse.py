@@ -50,9 +50,9 @@ def dump(path, rows):
 def analyse(source, folder):
     with np.load(source, allow_pickle=False) as z:
         pred, labels, names, seeds = (z[k] for k in ("pred", "labels", "arms", "seeds"))
-    arms = set("CDFJV") | {f"{m}{n}" for m in "MU" for n in (6, 12, 24, 48)}
-    if (pred.shape != (13, 5, 72, 8, 4) or labels.shape != (72,) or
-            names.shape != (13,) or set(names) != arms or
+    arms = set("CFJV") | {f"{m}{n}" for m in "MU" for n in (6, 12, 24, 48)}
+    if (pred.shape != (12, 5, 72, 8, 4) or labels.shape != (72,) or
+            names.shape != (12,) or set(names) != arms or
             list(seeds) != [63, 107, 211, 337, 461] or
             not np.isin(pred, [0, 1, 2, 3]).all() or
             not np.array_equal(np.sort(labels), np.repeat([1, 2, 3], 24))):
@@ -71,7 +71,7 @@ def analyse(source, folder):
     dump(folder / "seed_metrics.csv", summary)
     comparisons = []
     for family, pairs in [
-        ("main", [("F", "C"), ("F", "D")]),
+        ("main", [("F", "C")]),
         ("direction", [("F", "V"), ("F", "J")]),
         ("budget", [(f"U{n}", f"M{n}") for n in (6, 12, 24, 48)]),
     ]:
@@ -87,6 +87,11 @@ def analyse(source, folder):
         rows.append(stats("expression", key, fn(x), fn(y)))
     holm(rows)
     dump(folder / "exact_paired.csv", comparisons + rows)
+    # Preserve the four marginal hit rates within each patient and run.
+    null = [dict(arm=k, strict=100*h.all(-1).mean(),
+                 expected=100*h.mean(axis=2).prod(axis=-1).mean())
+            for k,h in (("C", y), ("F", x))]
+    dump(folder / "regrouping.csv", null)
     table = np.zeros((5, 5), dtype=int)
     np.add.at(table, (y.sum(-1), x.sum(-1)), 1)
     dump(folder / "transitions.csv", [

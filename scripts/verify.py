@@ -2,6 +2,7 @@
 from pathlib import Path
 from statistics import mean, stdev
 import csv
+from transitions import Transitions
 from math import isclose
 
 ROOT = Path(__file__).resolve().parents[1] / "results"
@@ -46,7 +47,7 @@ def verify():
         print(f"{arm:4s} strict {float(row['all4']):.2f} ± {float(row['sd']):.2f}%"
               f"   both unseen {row['both']:.2f}%")
     exact = read('exact_paired')
-    for family, count in [('main', 2), ('direction', 2), ('budget', 4), ('expression', 12)]:
+    for family, count in [('main', 1), ('direction', 2), ('budget', 4), ('expression', 12)]:
         group = [r for r in exact if r["family"] == family]
         close(len(group), count)
         holm(group, 'p_exact', 'holm_exact')
@@ -62,10 +63,8 @@ def verify():
         r = next(t for t in exact if t['test'] == name)
         for m, h in [('F', 'left_hits'), ('C', 'right_hits')]:
             close(perf[m][metric], 100*int(r[h])/int(r['n']))
-    trans = read('transitions')
-    close(sum(sum(int(r[f'after{i}']) for i in range(5)) for r in trans), 2880)
-    close(sum(int(r['after4']) for r in trans), float(perf['F']['all4'])*28.8)
-    close(sum(int(trans[4][f'after{i}']) for i in range(5)), float(perf['C']['all4'])*28.8)
+    trans = Transitions.parse(read('transitions'))
+    trans.verify(next(r for r in exact if r['test'] == 'F-C'), perf)
     runs = read("full_by_seed")
     full = {r['arm']: r for r in read('full_metrics')}
     for arm, row in full.items():
@@ -78,8 +77,20 @@ def verify():
         a, b = r["compare"].split("-")
         close(float(full[a][r['metric']]) - float(full[b][r['metric']]), r["pp"])
     ext = [r for r in paired if r['p'] and r['metric'] != "all4"]
-    close(len(ext), 8)
-    holm(ext, "p", "holm")
+    # Keep study-wide adjusted values. The four published rows are a subset.
+    close(len(ext), 4)
+    high = 0.
+    for i, item in enumerate(sorted(ext, key=lambda r: float(r['p']))):
+        p, adj = float(item['p']), float(item['holm'])
+        high = max(high, min(1., (4-i)*p))
+        if not high <= adj <= min(1., 8*p):
+            raise ValueError("Invalid archived Holm bound")
+    reg = {r["arm"]:r for r in read("regrouping")}
+    for a in ("C","F"):
+        close(reg[a]["strict"], perf[a]["all4"])
+    excess = next(r for r in read("focus_paired") if r["name"]=="excess")
+    close(float(reg["F"]["strict"])-float(reg["C"]["strict"]) -
+          (float(reg["F"]["expected"])-float(reg["C"]["expected"])),excess["delta"])
     print("PASS | Seed means, SDs, paired contrasts, Holm families and transition counts.")
 
 

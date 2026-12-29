@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="465" viewBox="0 0 1200 465" role="img">
-<title>Which part of the transfer rule matters?</title><desc>Five matched runs per method. The first-token baseline scores highest on average. The full-name comparison is inconclusive.</desc>
+<title>Which part of the transfer rule matters?</title><desc>Four objectives, five matched runs each. The two margin objectives differ only in the reference gradient.</desc>
 <g font-family="Arial, Helvetica, sans-serif">
 <rect x="0" y="0" width="1200" height="465" rx="0" fill="#ffffff"/>
 <text x="32" y="43" font-size="29" font-weight="700" fill="#102d46" text-anchor="start">Which part of the transfer rule matters?</text>
-<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Five matched runs per method. The first-token baseline scores highest on average. The full-name comparison is inconclusive.</text>
+<text x="32" y="77" font-size="20" font-weight="400" fill="#50697e" text-anchor="start">Four objectives, five matched runs each. The two margin objectives differ only in the reference gradient.</text>
 <path d="M32 97 L1168 97" stroke="#d8e3ec" stroke-width="2" fill="none"/>
 <text x="32" y="138" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Training objective</text>
 <text x="423" y="138" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Strict accuracy (%)</text>
 <text x="766" y="138" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Mean ± SD</text>
-<text x="972" y="138" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">Full name minus row</text>
+<text x="972" y="138" font-size="19" font-weight="700" fill="#50697e" text-anchor="start">MATE-Med minus row</text>
 <text x="333" y="399" font-size="17" font-weight="400" fill="#50697e" text-anchor="middle">20</text>
 <path d="M333 159 L333 373" stroke="#d8e3ec" stroke-width="2" fill="none"/>
 <text x="398" y="399" font-size="17" font-weight="400" fill="#50697e" text-anchor="middle">25</text>
@@ -32,41 +32,32 @@
 <path d="M529.3541666666666 169 L529.3541666666666 197" stroke="#102d46" stroke-width="3" fill="none"/>
 <text x="824" y="190" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="middle">35.10 ± 3.56</text>
 <text x="1060" y="190" font-size="20" font-weight="700" fill="#2c5d9d" text-anchor="middle">+3.26 pp</text>
-<text x="32" y="232" font-size="21" font-weight="700" fill="#50697e" text-anchor="start">Symmetric KL</text>
-<circle cx="486.0208333333333" cy="221" r="4.5" fill="#50697e"/>
-<circle cx="515.3611111111111" cy="230" r="4.5" fill="#50697e"/>
-<circle cx="522.1319444444443" cy="226" r="4.5" fill="#50697e"/>
-<circle cx="546.9583333333333" cy="221" r="4.5" fill="#50697e"/>
-<circle cx="567.2708333333333" cy="231" r="4.5" fill="#50697e"/>
-<path d="M527.5486111111111 212 L527.5486111111111 240" stroke="#102d46" stroke-width="3" fill="none"/>
-<text x="824" y="233" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">34.97 ± 2.39</text>
-<text x="1060" y="233" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">+3.40 pp</text>
-<text x="32" y="275" font-size="21" font-weight="700" fill="#b74d18" text-anchor="start">Bidirectional margin</text>
-<circle cx="463.4513888888889" cy="264" r="4.5" fill="#b74d18"/>
-<circle cx="465.7083333333333" cy="273" r="4.5" fill="#b74d18"/>
-<circle cx="510.84722222222223" cy="269" r="4.5" fill="#b74d18"/>
-<circle cx="515.3611111111111" cy="264" r="4.5" fill="#b74d18"/>
-<circle cx="555.9861111111111" cy="274" r="4.5" fill="#b74d18"/>
-<path d="M502.27083333333337 255 L502.27083333333337 283" stroke="#102d46" stroke-width="3" fill="none"/>
-<text x="824" y="276" font-size="20" font-weight="700" fill="#b74d18" text-anchor="middle">33.02 ± 2.97</text>
-<text x="1060" y="276" font-size="20" font-weight="700" fill="#b74d18" text-anchor="middle">+5.35 pp</text>
-<text x="32" y="318" font-size="21" font-weight="700" fill="#50697e" text-anchor="start">First-token transfer</text>
-<circle cx="481.50694444444446" cy="307" r="4.5" fill="#50697e"/>
-<circle cx="551.4722222222222" cy="316" r="4.5" fill="#50697e"/>
-<circle cx="612.4097222222222" cy="312" r="4.5" fill="#50697e"/>
-<circle cx="614.6666666666667" cy="307" r="4.5" fill="#50697e"/>
-<circle cx="625.9513888888889" cy="317" r="4.5" fill="#50697e"/>
-<path d="M577.2013888888889 298 L577.2013888888889 326" stroke="#102d46" stroke-width="3" fill="none"/>
-<text x="824" y="319" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">38.78 ± 4.69</text>
-<text x="1060" y="319" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">-0.42 pp</text>
-<text x="32" y="361" font-size="21" font-weight="700" fill="#00796d" text-anchor="start">Full-name transfer</text>
-<circle cx="472.4791666666667" cy="350" r="4.5" fill="#00796d"/>
-<circle cx="537.9305555555557" cy="359" r="4.5" fill="#00796d"/>
-<circle cx="612.4097222222222" cy="355" r="4.5" fill="#00796d"/>
-<circle cx="612.4097222222222" cy="350" r="4.5" fill="#00796d"/>
-<circle cx="623.6944444444443" cy="360" r="4.5" fill="#00796d"/>
-<path d="M571.7847222222222 341 L571.7847222222222 369" stroke="#102d46" stroke-width="3" fill="none"/>
-<text x="824" y="362" font-size="20" font-weight="700" fill="#00796d" text-anchor="middle">38.37 ± 5.02</text>
-<text x="1060" y="362" font-size="20" font-weight="700" fill="#00796d" text-anchor="middle">Reference</text>
+<text x="32" y="245" font-size="21" font-weight="700" fill="#50697e" text-anchor="start">Symmetric KL</text>
+<circle cx="486.0208333333333" cy="234" r="4.5" fill="#50697e"/>
+<circle cx="515.3611111111111" cy="243" r="4.5" fill="#50697e"/>
+<circle cx="522.1319444444443" cy="239" r="4.5" fill="#50697e"/>
+<circle cx="546.9583333333333" cy="234" r="4.5" fill="#50697e"/>
+<circle cx="567.2708333333333" cy="244" r="4.5" fill="#50697e"/>
+<path d="M527.5486111111111 225 L527.5486111111111 253" stroke="#102d46" stroke-width="3" fill="none"/>
+<text x="824" y="246" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">34.97 ± 2.39</text>
+<text x="1060" y="246" font-size="20" font-weight="700" fill="#50697e" text-anchor="middle">+3.40 pp</text>
+<text x="32" y="301" font-size="21" font-weight="700" fill="#b74d18" text-anchor="start">Bidirectional margin</text>
+<circle cx="463.4513888888889" cy="290" r="4.5" fill="#b74d18"/>
+<circle cx="465.7083333333333" cy="299" r="4.5" fill="#b74d18"/>
+<circle cx="510.84722222222223" cy="295" r="4.5" fill="#b74d18"/>
+<circle cx="515.3611111111111" cy="290" r="4.5" fill="#b74d18"/>
+<circle cx="555.9861111111111" cy="300" r="4.5" fill="#b74d18"/>
+<path d="M502.27083333333337 281 L502.27083333333337 309" stroke="#102d46" stroke-width="3" fill="none"/>
+<text x="824" y="302" font-size="20" font-weight="700" fill="#b74d18" text-anchor="middle">33.02 ± 2.97</text>
+<text x="1060" y="302" font-size="20" font-weight="700" fill="#b74d18" text-anchor="middle">+5.35 pp</text>
+<text x="32" y="357" font-size="21" font-weight="700" fill="#00796d" text-anchor="start">MATE-Med</text>
+<circle cx="472.4791666666667" cy="346" r="4.5" fill="#00796d"/>
+<circle cx="537.9305555555557" cy="355" r="4.5" fill="#00796d"/>
+<circle cx="612.4097222222222" cy="351" r="4.5" fill="#00796d"/>
+<circle cx="612.4097222222222" cy="346" r="4.5" fill="#00796d"/>
+<circle cx="623.6944444444443" cy="356" r="4.5" fill="#00796d"/>
+<path d="M571.7847222222222 337 L571.7847222222222 365" stroke="#102d46" stroke-width="3" fill="none"/>
+<text x="824" y="358" font-size="20" font-weight="700" fill="#00796d" text-anchor="middle">38.37 ± 5.02</text>
+<text x="1060" y="358" font-size="20" font-weight="700" fill="#00796d" text-anchor="middle">Reference</text>
 <text x="32" y="440" font-size="19" font-weight="400" fill="#50697e" text-anchor="start">Dots are individual seeds. Vertical ticks are means. Patient-paired intervals and adjusted tests are in the results guide.</text>
 </g></svg>

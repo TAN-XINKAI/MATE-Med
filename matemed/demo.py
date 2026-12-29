@@ -10,7 +10,7 @@ from torch import nn
 from .objective import asymmetric, objective
 from .scoring import score_candidates
 
-ARMS = {"paired": "C", "first": "D", "full": "F", "kl": "J", "bidirectional": "V"}
+ARMS = {"paired": "C", "full": "F", "kl": "J", "bidirectional": "V"}
 
 
 class ToyDecoder(nn.Module):

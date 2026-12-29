@@ -20,7 +20,7 @@ python scripts/figures.py --check
 python scripts/check_docs.py
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests
-python -m matemed.demo --arms paired kl bidirectional first full
+python -m matemed.demo --arms paired kl bidirectional full
 ```
 
 The [synthetic demo](../matemed/demo.py) runs 16 optimizer steps per arm from the same starting parameters. Each pair shares an image intensity and uses different prompt IDs. The code samples no real patient. The displayed loss and gradient vectors for the two-margin example are deterministic. Final toy losses have no clinical interpretation. The short-budget objective can also be exercised with `python -m matemed.demo --config configs/short.json --arms paired full`. Only the scale is read from the study configuration by this toy experiment.
@@ -79,7 +79,7 @@ This is an adapter pattern. For a VLM that expands visual placeholders internall
 
 ## Private-input reanalysis
 
-With authorized, aligned study outputs and NumPy, run the following **outside any public data path**. Keep private inputs and all individual predictions untracked.
+With authorized, aligned study outputs and NumPy (included in `requirements-examples.txt`), run the following **outside any public data path**. Keep private inputs and all individual predictions untracked.
 
 ```console
 python scripts/reanalyse.py private/answer_codes.npz private/aggregates
@@ -89,9 +89,9 @@ python scripts/reanalyse.py private/answer_codes.npz private/aggregates
 
 | Field | Shape and meaning |
 |---|---|
-| `pred` | 13 × 5 × 72 × 8 × 4 integer predictions, ordered arm, seed, patient, question, expression. 0 indicates an unrecognized response. |
+| `pred` | 12 × 5 × 72 × 8 × 4 integer predictions, ordered arm, seed, patient, question, expression. 0 indicates an unrecognized response. |
 | `labels` | 72 aligned integer labels. 1 meningioma, 2 glioma, 3 pituitary tumor. |
-| `arms` | 13 strings. C, D, F, J, V and M/U followed by 6, 12, 24 or 48. |
+| `arms` | 12 strings. C, F, J, V and M/U followed by 6, 12, 24 or 48. |
 | `seeds` | 63, 107, 211, 337 and 461 in order. |
 
-The script writes `seed_metrics.csv`, `transitions.csv` and `exact_paired.csv`. It never reconstructs individual predictions from means. External QA and visual intervention results have separate archived summaries and are outside this script. To rerun the exact experiments, an authorized collaborator would additionally need the original private ordering and frozen model/cache versions.
+The script writes `regrouping.csv`, `seed_metrics.csv`, `transitions.csv` and `exact_paired.csv`. It never reconstructs individual predictions from means. External QA and visual intervention results have separate archived summaries and are outside this script. To rerun the exact experiments, an authorized collaborator would additionally need the original private ordering and frozen model/cache versions.

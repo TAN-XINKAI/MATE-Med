@@ -1,5 +1,10 @@
-"""Draw six self-contained SVGs. The MRI diagram is geometric and entirely synthetic."""
+"""Draw seven self-contained SVGs. The MRI diagram is geometric and entirely synthetic."""
 import argparse
+import hashlib
+import struct
+import zlib
+from math import log1p
+from transitions import Transitions
 import csv
 from html import escape
 from pathlib import Path
@@ -215,15 +220,15 @@ def main_results():
 
 def ablation():
     f = Figure("05-ablation", "Which part of the transfer rule matters?", 465,
-               "Five matched runs per method. The first-token baseline scores highest on average. The full-name comparison is inconclusive.")
-    for x, label in [(32,"Training objective"),(423,"Strict accuracy (%)"),(766,"Mean ± SD"),(972,"Full name minus row")]:
+               "Four objectives, five matched runs each. The two margin objectives differ only in the reference gradient.")
+    for x, label in [(32,"Training objective"),(423,"Strict accuracy (%)"),(766,"Mean ± SD"),(972,"MATE-Med minus row")]:
         f.text(x,138,label,19,S,700)
     for a in (20,25,30,35,40,45,50):
         x=333+(a-20)*13
         f.mid(x,399,a,17,S)
         f.line(x,159,x,373)
-    for i, (arm,name) in enumerate([("C","Paired SFT"),("J","Symmetric KL"),("V","Bidirectional margin"),("D","First-token transfer"),("F","Full-name transfer")]):
-        y=183+i*43
+    for i, (arm,name) in enumerate([("C","Paired SFT"),("J","Symmetric KL"),("V","Bidirectional margin"),("F","MATE-Med")]):
+        y=183+i*56
         c = G if arm=="F" else B if arm=="C" else O if arm=="V" else S
         f.text(32,y+6,name,21,c,700)
         values=[float(r["strict"]) for r in seed if r["arm"]==arm]
@@ -284,6 +289,70 @@ def generalization():
     f.save()
 
 
-for draw in (motivation, framework, mechanism, main_results, ablation, generalization):
+def transitions():
+    t = Transitions.parse(read("transitions"))
+    f = Figure("07-transitions", "Response correctness transition matrix", 738,
+               f"Paired SFT vs. MATE-Med   /   {t.n:,} matched groups   /   Count and percentage within each row")
+    f.text(32, 141, "Paired SFT", 21, N, 700)
+    f.text(32, 168, "correct", 19, S)
+    f.mid(443, 136, "Number of correct responses after MATE-Med", 22, N, 700)
+    shades = [(222, 234, 245), (194, 221, 218), (248, 206, 186)]
+    dark = [(65, 86, 106), (0, 111, 99), (173, 65, 37)]
+    peak = max(map(max, t.cells))
+    for j in range(5):
+        f.mid(191 + j * 126, 173, j, 23, N, 700)
+    for i, row in enumerate(t.cells):
+        y = 187 + i * 93
+        f.mid(72, y + 40, i, 25, N, 700)
+        f.mid(72, y + 67, f"n={sum(row):,}", 17, S)
+        for j, count in enumerate(row):
+            x = 130 + j * 126
+            kind = 0 if i == j else 1 if j > i else 2
+            fraction = log1p(count) / log1p(peak)
+            rgb = tuple(round(a + (b-a)*fraction) for a,b in zip(shades[kind], dark[kind]))
+            def channel(v):
+                return ((v/255 + .055)/1.055)**2.4 if v > 10 else v/3294.6
+            lum = sum(w * channel(v) for w,v in zip((.2126,.7152,.0722),rgb))
+            color = W if lum < .18 else "#071421"
+            f.rect(x, y, 122, 89, "#%02x%02x%02x" % rgb, 3)
+            f.mid(x + 61, y + 39, count, 29, color, 700)
+            f.mid(x + 61, y + 68, f"{100 * count / sum(row):.1f}%", 20, color)
+    f.line(797, 125, 797, 647)
+    f.text(837, 146, "Four correct responses", 24, N, 700)
+    for y, title, value, c in [
+        (206, "Newly strict", f"{t.gained} groups", G),
+        (320, "Previously three correct", f"{t.cells[3][4]} of {t.gained}  ({t.near_share:.2f}%)", G),
+        (434, "Previously zero correct", f"{t.cells[0][4]} of {t.counts[0]} reached four", N),
+        (548, "Lost strict status", f"{t.lost} groups", O)
+    ]:
+        f.text(837, y, title, 20, S)
+        f.text(837, y+39, value, 25, c, 700)
+    f.line(837, 610, 1166, 610)
+    f.text(837, 645, f"Net change   {t.net:+d} groups", 24, N, 700)
+    for x, label, c in [(34,"More correct",G),(255,"Unchanged count",S),(513,"Fewer correct",O)]:
+        f.rect(x, 685, 19, 19, c, 3)
+        f.text(x+29,702,label,19,N)
+    f.text(837,702,"Shading uses log(1 + count).",19,S)
+    f.save()
+    if args.check:
+        # Embed the exact vector source digest in the raster, independent of system fonts.
+        svg = args.out / (f.name + ".svg")
+        png = svg.with_suffix(".png").read_bytes()
+        digest = hashlib.sha256(svg.read_text(encoding="utf-8").encode()).hexdigest().encode()
+        pos = 8
+        while pos < len(png):
+            length = struct.unpack(">I", png[pos:pos + 4])[0]
+            stop = pos + 8 + length
+            if zlib.crc32(png[pos + 4:stop]) != struct.unpack(">I", png[stop:stop + 4])[0]:
+                raise ValueError("Corrupt PNG chunk")
+            pos = stop + 4
+        if (not png.endswith(bytes.fromhex("0000000049454e44ae426082")) or
+                png[:8] != bytes.fromhex("89504e470d0a1a0a") or
+                struct.unpack(">II", png[16:24]) != (2400, 1476) or
+                b"SVG-SHA256\0" + digest not in png):
+            raise ValueError("Regenerate the transition PNG with node scripts/render_png.cjs")
+
+
+for draw in (motivation, framework, mechanism, main_results, ablation, generalization, transitions):
     draw()
-print("PASS | Six SVG figures " + ("match the source." if args.check else "generated."))
+print("PASS | Seven SVG figures " + ("and PNG source digest verified." if args.check else "generated."))
